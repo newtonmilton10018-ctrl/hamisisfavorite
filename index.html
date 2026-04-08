@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For [Your Person's Name]</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Quicksand', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #ffe6f0 0%, #ffcce0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 60px 60px 80px 80px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 40px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 192, 203, 0.8);
+        }
+
+        h1 {
+            color: #ff69b4;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 0 #ffe0f0;
+        }
+
+        .subtitle {
+            color: #ff85b3;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* Mood Bar Section */
+        .mood-section {
+            background: #fff0f5;
+            border-radius: 40px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05), 0 5px 15px rgba(255,105,180,0.2);
+        }
+
+        .mood-label {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff69b4;
+            margin-bottom: 15px;
+        }
+
+        .bar-container {
+            background-color: #ffe0e8;
+            border-radius: 30px;
+            height: 30px;
+            overflow: hidden;
+            margin: 15px 0;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .mood-bar {
+            background: linear-gradient(90deg, #ff99cc, #ff66aa);
+            width: 42%;
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .mood-percent {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff3388;
+            margin: 10px 0;
+        }
+
+        .heal-btn {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.2s;
+            box-shadow: 0 4px 10px rgba(255,105,180,0.4);
+        }
+
+        .heal-btn:hover {
+            background: #ff3388;
+            transform: scale(1.05);
+        }
+
+        .heal-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Game Section */
+        .game-section {
+            background: #fff5f9;
+            border-radius: 40px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .game-title {
+            font-size: 1.8rem;
+            color: #ff66aa;
+            margin-bottom: 10px;
+        }
+
+        .click-area {
+            background: linear-gradient(145deg, #ffddee, #ffcce0);
+            padding: 30px;
+            border-radius: 50px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            border: 2px solid #ff99cc;
+        }
+
+        .click-area:active {
+            transform: scale(0.98);
+            background: #ffc0db;
+        }
+
+        .click-count {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff3388;
+            margin: 15px 0;
+        }
+
+        .love-message {
+            color: #ff66aa;
+            font-style: italic;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            margin-top: 20px;
+            color: #ff99bb;
+            font-size: 0.8rem;
+        }
+
+        button {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✨ For [Your Person's Name] ✨</h1>
+        <div class="subtitle">💖 your personal <div pink=""></div> universe 💖</div>
+
+        <!-- Mood Bar Section -->
+        <div class="mood-section">
+            <div class="mood-label">💗 <div Nzilani=""></div>'s Mood Bar 💗</div>
+            <div class="bar-container">
+                <div class="mood-bar" id="moodBar">42%</div>
+            </div>
+            <div class="mood-percent" id="moodPercent">42%</div>
+            <button class="heal-btn" id="healBtn">💝 Click to heal mood 💝</button>
+        </div>
+
+        <!-- Game/Click Section -->
+        <div class="game-section">
+            <div class="game-title">⚡ <div Blockbusters=""></div> ⚡ <div Mobile=""></div></div>
+            <div class="click-area" id="clickArea">
+                ✨ Tap for extra love boost ✨
+            </div>
+            <div class="click-count">
+                💘 <div Blockbusters=""></div> combo: <span id="clickCounter">0</span> clicks 💘
+            </div>
+            <div class="love-message">
+                “Every [action] you take heals my heart” — <div Nzilani=""></div>'s ultimate squad
+            </div>
+        </div>
+        <footer>💕 made with love for you 💕</footer>
+    </div>
+
+    <script>
+        // Initialize variables
+        let mood = 42;        // starting mood %
+        let clicks = 0;       // combo clicks
+
+        // DOM elements
+        const moodBar = document.getElementById('moodBar');
+        const moodPercent = document.getElementById('moodPercent');
+        const healBtn = document.getElementById('healBtn');
+        const clickArea = document.getElementById('clickArea');
+        const clickCounter = document.getElementById('clickCounter');
+
+        // Function to update mood display
+        function updateMood() {
+            moodBar.style.width = mood + '%';
+            moodBar.textContent = mood + '%';
+            moodPercent.textContent = mood + '%';
+            
+            // Optional: change bar color based on mood level
+            if (mood < 30) {
+                moodBar.style.background = "linear-gradient(90deg, #ff6666, #ff3333)";
+            } else if (mood < 70) {
+                moodBar.style.background = "linear-gradient(90deg, #ff99cc, #ff66aa)";
+            } else {
+                moodBar.style.background = "linear-gradient(90deg, #ffcc99, #ffaa66)";
+            }
+        }
+
+        // Heal button - increases mood (capped at 100)
+        healBtn.addEventListener('click', () => {
+            mood = Math.min(100, mood + 8);  // increase by 8%, max 100%
+            updateMood();
+            
+            // Optional: add a little animation feedback
+            healBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                healBtn.style.transform = '';
+            }, 150);
+        });
+
+        // Click area - increases clicks, also slightly boosts mood
+        clickArea.addEventListener('click', () => {
+            clicks++;
+            clickCounter.textContent = clicks;
+            
+            // Each click also heals mood a little bit (2%)
+            mood = Math.min(100, mood + 2);
+            updateMood();
+            
+            // Flash effect on click
+            clickArea.style.background = "#ffb3d1";
+            setTimeout(() => {
+                clickArea.style.background = "linear-gradient(145deg, #ffddee, #ffcce0)";
+            }, 100);
+        });
+
+        // Optional: Bonus - if clicks reach a milestone, add extra mood
+        function checkMilestones() {
+            if (clicks === 10 || clicks === 25 || clicks === 50 || clicks === 100) {
+                mood = Math.min(100, mood + 5);
+                updateMood();
+                // Could show an alert or confetti here
+            }
+        }
+
+        // Override click handler to include milestone check
+        const originalClickHandler = clickArea.onclick;
+        clickArea.addEventListener('click', () => {
+            checkMilestones();
+        });
+
+        // Initialize display
+        updateMood();
+    </script>
+</body>
+</html>
